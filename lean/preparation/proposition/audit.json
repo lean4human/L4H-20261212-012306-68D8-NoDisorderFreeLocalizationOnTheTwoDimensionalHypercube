@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty subset and the subset containing both labels are vertices alongside the two singleton vertices.",
+      "clause": "vertices-and-coin",
+      "conclusion": "The Lean type of the amplitude family supplies exactly the eight coordinates of the position and coin space.",
+      "definitions": "The finite subsets of the two-element direction type model the paper’s power set of the two coordinate labels.",
+      "dependencies": "The paper’s vertex basis and coin basis identify the Hilbert space with the complex coordinate families used by the target.",
+      "hypotheses": "Page three sets up the power-set model, and the dimension convention on page twelve gives two coordinate labels in this case.",
+      "nonvacuity": "The four distinct vertices and two directions yield a nonzero complex state space.",
+      "quantifiers": "Every subset of the two direction labels is a vertex, and at each vertex there is one complex amplitude for each direction.",
+      "scope_and_credit": "The coordinate indexing comes from Wang’s hypercube model and is specialized here to dimension two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty vertex has zero coupling and the full vertex has coupling pi. Both signs are admitted at each of the four vertices.",
+      "clause": "fixed-spin-and-coupling",
+      "conclusion": "Each admissible sign function represents one fixed sector and determines the spin-dependent exponential in its reduced operator.",
+      "definitions": "The same real-valued sign function occurs for the entire reduced step. The coupling equals pi times the vertex cardinality divided by two.",
+      "dependencies": "The sector decomposition on page six and the distance coupling on page twelve give the corresponding phase data.",
+      "hypotheses": "The only sign hypothesis is that each value equals negative one or positive one. The dimension, coin and coupling are fixed by the model.",
+      "nonvacuity": "There are sixteen such assignments, including nonconstant assignments and both constant assignments.",
+      "quantifiers": "The target quantifies over every sign assignment, with the binary-sign condition applied independently at every vertex.",
+      "scope_and_credit": "The fixed sectors and the choice of distance coupling are Wang’s. The absence claim ranges over every sector as in his definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Flipping an occupied coordinate removes it and flipping an unoccupied coordinate inserts it. In either case there is a unique predecessor.",
+      "clause": "reduced-step",
+      "conclusion": "Both expressions multiply the departure Grover coin component by the same exponential and put the result in the corresponding arrival coordinate.",
+      "definitions": "The predecessor is the symmetric difference of the arrival vertex with the singleton of the output direction. The coin term subtracts that direction’s incoming amplitude from two divided by the dimension times the incoming sum.",
+      "dependencies": "The formula combines Equation Three dot Fourteen with the Grover coin at the top of page twelve. Equation Four dot Four shows the same relabeling for fixed points.",
+      "hypotheses": "The departure spin sign and departure vertex cardinality determine the phase with a negative imaginary exponent.",
+      "nonvacuity": "All eight output coordinates have a defined predecessor and coin term for every admissible sign assignment.",
+      "quantifiers": "The operator equation is checked at every arrival vertex and for each of the two output coin directions.",
+      "scope_and_credit": "The target uses the general reduced step from Wang’s model. Its eigenvalue equation covers the fixed-point case and any other eigenvalues.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The time-average formula sums the contributions of whole eigenspaces. Degeneracy is covered by allowing every vector in each eigenspace.",
+      "clause": "time-averaged-absence",
+      "conclusion": "Theorem Four dot Two identifies absence of nonuniform time averages with equality of the position weights throughout every eigenspace. Lean states that spectral condition.",
+      "definitions": "The probability at a vertex after a given number of steps is the squared norm of the evolved state projected to that vertex. The long-time average is the limit of arithmetic means.",
+      "dependencies": "Equations Three dot Seventeen and Four dot One give the probabilities and time average. Theorems Four dot One and Four dot Two connect these to the universal spectral statement.",
+      "hypotheses": "Initial states in the time-average formulation have unit norm. The spectral criterion handles nonzero eigenspace vectors because normalizing one rescales all position weights by the same positive factor.",
+      "nonvacuity": "The four-vertex state space admits unit initial states in each sign sector, and equation Four dot Two supplies the limit.",
+      "quantifiers": "Negating the existence condition in Definition Four dot One gives uniformity for every sign assignment and every unit initial state.",
+      "scope_and_credit": "Wang proved the spectral equivalence. His discussion on page fifteen supplies the dimension-two question to which the equivalence is applied.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Individual amplitudes can vanish and coincident vertices give equality automatically. A nonzero vector has strictly positive total weight.",
+      "clause": "position-weights",
+      "conclusion": "Pairwise equality of the sums says that the position weight is constant, with uniform probability after normalization.",
+      "definitions": "Each weight is the sum of the squared complex moduli of the two coin components. This is the squared norm of the position projection.",
+      "dependencies": "Equation Three dot Eighteen defines the position projection and Theorem Four dot Two uses its squared norm as the marginal weight.",
+      "hypotheses": "The coin basis in the position projection is orthonormal, so its coordinate expression is precisely this sum.",
+      "nonvacuity": "Distinct vertices occur in the carrier, and their coordinate weights can differ for a general state. Equality is a substantive requirement on the spectral vectors.",
+      "quantifiers": "For each eligible spectral vector, the equality of weights applies to every ordered pair of the four vertices.",
+      "scope_and_credit": "This coordinate marginal is Wang’s test for spatial uniformity in the model with two coin directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The eigenvalue one and every other eigenvalue are included. In a degenerate eigenspace the target covers all linear combinations satisfying the equation.",
+      "clause": "all-eigenspaces",
+      "conclusion": "The conclusion is universal uniformity of spectral position weights, which gives the absence direction of Wang’s conjecture in dimension two.",
+      "definitions": "The simultaneous coordinate equations identify an eigenspace vector of the fixed reduced Grover operator.",
+      "dependencies": "Theorem Four dot Two characterizes localization by the existence of a nonzero eigenspace vector with unequal weights. Its negation is the stated universal implication.",
+      "hypotheses": "The nonzero hypothesis and the coordinate eigenvalue equation restrict the complex candidates to the actual spectrum whenever the implication applies.",
+      "nonvacuity": "Each of the sixteen reduced unitary matrices has an eigenvalue and a nonzero eigenvector over the complex numbers.",
+      "quantifiers": "For each admissible spin function, each complex candidate eigenvalue and each nonzero vector satisfying the eigenvalue equation, all vertex pairs must have equal weights.",
+      "scope_and_credit": "The dimension-two branch is identified in Wang’s final paragraph of Section Four, subsection One. The numbered conjecture and its later formal settlement concern higher even dimensions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b748f75a928a8e83bd34b86d7b88eaefe9942d2513696fab1e97d15caf8e3db",
+  "repository": "lean4human/L4H-20261212-012306-68D8-NoDisorderFreeLocalizationOnTheTwoDimensionalHypercube",
+  "reviewer_operation": "site-review-FEOflelm06xAxbI-cPoENJicM3xBSixI9DWwmLCB2Ic",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Wang explicitly includes dimension two in the conjectural absence of disorder-free localization in the final paragraph before Section Five. The frozen statement takes the two-direction Grover coin, the distance coupling and the fixed-sign reduced unitary from the paper. Definition Four dot One and Theorem Four dot Two give the uniform time-average and spectral forms of the same absence claim. The clauses cover the coordinate domains, both spin signs at every vertex, the complete reduced step, the eigenspace hypothesis and pairwise equality of the position weights. The conjectured even-dimensional existence claim and the separate question on odd dimensions have their own source coordinates.",
+  "source_digest": "25b4c08b60856b6d0dac615bf23065754f8e7a2aeab2c9cc357a9c5343164eb5",
+  "target_id": "proposition"
+}
