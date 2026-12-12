@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-012306-68D8-NoDisorderFreeLocalizationOnTheTwoDimensionalHypercube",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $I=\\{0,1\\}$ and let the vertices of the two-dimensional hypercube be the subsets of $I$. For any fixed spin configuration $s$ with $s_\\sigma\\in\\{-1,1\\}$ at each vertex $\\sigma$, use the Grover coin and the coupling $\\phi_\\sigma=\\pi|\\sigma|/2$. Write $v(\\sigma,j)\\in\\mathbb{C}$ for the amplitude at vertex $\\sigma$ in coin direction $j\\in I$. With $\\triangle$ denoting symmetric difference, the reduced evolution in the spin sector $s$ is given by\n\n\\[\n(W_s v)(\\tau,k)=e^{-i(\\pi|\\sigma|/2)s_\\sigma}\n\\left(\\frac{2}{2}\\sum_{j\\in I} v(\\sigma,j)-v(\\sigma,k)\\right),\n\\qquad \\sigma=\\tau\\triangle\\{k\\}.\n\\]\n\nAfter $t$ steps from a unit initial state $v_0$, the position probability at a vertex is the sum of the squared magnitudes of the coin amplitudes of $W_s^t v_0$ there. Is the long-time Cesàro average of these probabilities uniform on the vertices for every spin configuration $s$ and every unit initial state $v_0$?\n\nBy Wang’s spectral criterion, the equivalent question uses the position weight\n\n\\[p_v(\\tau)=\\sum_{k\\in I}|v(\\tau,k)|^2.\\]\n\nFor every $s$, every $\\lambda\\in\\mathbb{C}$ and every nonzero $v$ satisfying $W_s v=\\lambda v$, is this weight constant on the four vertices?",
+          "title": "Is disorder-free localization absent from Wang’s two-dimensional hypercube walk?",
+          "value": "The dimension two case asks whether the position distribution averaged over time is uniform for every unit initial state in every fixed spin sector of the coupled Grover walk."
+        },
+        "zh": {
+          "statement": "令 $I=\\{0,1\\}$，以 $I$ 的各个子集作为二维超立方体的顶点。任取固定的自旋配置 $s$，其中每个顶点 $\\sigma$ 的自旋符号满足 $s_\\sigma\\in\\{-1,1\\}$。采用 Grover 币算子和耦合 $\\phi_\\sigma=\\pi|\\sigma|/2$。记 $v(\\sigma,j)\\in\\mathbb{C}$ 为顶点 $\\sigma$ 处币方向 $j\\in I$ 的振幅。令 $\\triangle$ 表示对称差，自旋扇区 $s$ 中的约化演化为\n\n\\[\n(W_s v)(\\tau,k)=e^{-i(\\pi|\\sigma|/2)s_\\sigma}\n\\left(\\frac{2}{2}\\sum_{j\\in I} v(\\sigma,j)-v(\\sigma,k)\\right),\n\\qquad \\sigma=\\tau\\triangle\\{k\\}.\n\\]\n\n从单位初态 $v_0$ 出发，演化 $t$ 步后，某顶点的位置概率是 $W_s^t v_0$ 在该顶点的各币振幅的模平方之和。对每种自旋配置 $s$ 和每个单位初态 $v_0$，这些概率的长期切萨罗平均是否在顶点上均匀分布？\n\nWang 的谱判据给出一个关于位置权重的等价问题。位置权重为\n\n\\[p_v(\\tau)=\\sum_{k\\in I}|v(\\tau,k)|^2.\\]\n\n对每种 $s$、每个 $\\lambda\\in\\mathbb{C}$ 和每个满足 $W_s v=\\lambda v$ 的非零 $v$，该权重是否在四个顶点上相等？",
+          "title": "Wang 的二维超立方体游走是否没有无序自由局域化？",
+          "value": "二维情形考察在耦合 Grover 量子游走中，每个固定自旋扇区内每个单位初态的时间平均位置分布是否均匀。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ce Wang"
+        ],
+        "locator": "Page fifteen, the final paragraph of Section Four, subsection One, immediately before the conclusion, where Wang includes dimension two in the conjectured absence of disorder-free localization.",
+        "path": "README.md",
+        "prior_credit": "Ce Wang formulated the disorder-free localization criterion and reported the unsuccessful search for non-uniform fixed points in dimension two. The broader dimension conjecture includes the absence of localization in dimension two.",
+        "revision": "d353d9524b5b7650306919dffa072157f349c742",
+        "sha256": "25b4c08b60856b6d0dac615bf23065754f8e7a2aeab2c9cc357a9c5343164eb5"
+      },
+      "state": "preparing",
+      "target_digest": "bb9501baa90ab8db3dc364ff74ce38495a2dd0ed5c4154840bd79b8c1714980e"
+    }
+  }
 }
