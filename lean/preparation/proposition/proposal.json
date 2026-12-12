@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $I=\\{0,1\\}$ and let the vertices of the two-dimensional hypercube be the subsets of $I$.",
+      "id": "vertices-and-coin",
+      "lean_fragment": "    ∀ (eigenvalue : ℂ) (v : Finset (Fin 2) → Fin 2 → ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The walk is on the two-dimensional hypercube and uses the Grover coin. Each vertex $\\sigma$ has a spin sign $s_\\sigma\\in\\{-1,1\\}$ and coupling $\\phi_\\sigma=\\pi|\\sigma|/2$. The spin configuration is fixed during the walk.",
+      "id": "fixed-spin-and-coupling",
+      "lean_fragment": "  ∀ s : Finset (Fin 2) → ℝ,\n    (∀ σ, s σ = -1 ∨ s σ = 1) →\n    ∀ (eigenvalue : ℂ) (v : Finset (Fin 2) → Fin 2 → ℂ),\n      v ≠ 0 →\n      let step : Finset (Fin 2) → Fin 2 → ℂ := fun τ k =>\n        let σ := symmDiff τ {k}\n        Complex.exp (-(Complex.ofReal (Real.pi * (σ.card : ℝ) / 2 * s σ)) * Complex.I) *\n          ((2 / (2 : ℂ)) * (∑ j : Fin 2, v σ j) - v σ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\n(W_s v)(\\tau,k)=e^{-i(\\pi|\\sigma|/2)s_\\sigma}\n\\left(\\frac{2}{2}\\sum_{j\\in I} v(\\sigma,j)-v(\\sigma,k)\\right),\n\\qquad \\sigma=\\tau\\triangle\\{k\\}.\n\\]",
+      "id": "reduced-step",
+      "lean_fragment": "      let step : Finset (Fin 2) → Fin 2 → ℂ := fun τ k =>\n        let σ := symmDiff τ {k}\n        Complex.exp (-(Complex.ofReal (Real.pi * (σ.card : ℝ) / 2 * s σ)) * Complex.I) *\n          ((2 / (2 : ℂ)) * (∑ j : Fin 2, v σ j) - v σ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "After $t$ steps from a unit initial state $v_0$, the position probability at a vertex is the sum of the squared magnitudes of the coin amplitudes of $W_s^t v_0$ there. Is the long-time Cesàro average of these probabilities uniform on the vertices for every spin configuration $s$ and every unit initial state $v_0$?",
+      "id": "time-averaged-absence",
+      "lean_fragment": "  ∀ s : Finset (Fin 2) → ℝ,\n    (∀ σ, s σ = -1 ∨ s σ = 1) →\n    ∀ (eigenvalue : ℂ) (v : Finset (Fin 2) → Fin 2 → ℂ),\n      v ≠ 0 →\n      let step : Finset (Fin 2) → Fin 2 → ℂ := fun τ k =>\n        let σ := symmDiff τ {k}\n        Complex.exp (-(Complex.ofReal (Real.pi * (σ.card : ℝ) / 2 * s σ)) * Complex.I) *\n          ((2 / (2 : ℂ)) * (∑ j : Fin 2, v σ j) - v σ k)\n      (∀ τ k, step τ k = eigenvalue * v τ k) →\n      ∀ τ₁ τ₂ : Finset (Fin 2),\n        (∑ k : Fin 2, ‖v τ₁ k‖ ^ 2) = ∑ k : Fin 2, ‖v τ₂ k‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[p_v(\\tau)=\\sum_{k\\in I}|v(\\tau,k)|^2.\\]",
+      "id": "position-weights",
+      "lean_fragment": "      ∀ τ₁ τ₂ : Finset (Fin 2),\n        (∑ k : Fin 2, ‖v τ₁ k‖ ^ 2) = ∑ k : Fin 2, ‖v τ₂ k‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $s$, every $\\lambda\\in\\mathbb{C}$ and every nonzero $v$ satisfying $W_s v=\\lambda v$, is this weight constant on the four vertices?",
+      "id": "all-eigenspaces",
+      "lean_fragment": "  ∀ s : Finset (Fin 2) → ℝ,\n    (∀ σ, s σ = -1 ∨ s σ = 1) →\n    ∀ (eigenvalue : ℂ) (v : Finset (Fin 2) → Fin 2 → ℂ),\n      v ≠ 0 →\n      let step : Finset (Fin 2) → Fin 2 → ℂ := fun τ k =>\n        let σ := symmDiff τ {k}\n        Complex.exp (-(Complex.ofReal (Real.pi * (σ.card : ℝ) / 2 * s σ)) * Complex.I) *\n          ((2 / (2 : ℂ)) * (∑ j : Fin 2, v σ j) - v σ k)\n      (∀ τ k, step τ k = eigenvalue * v τ k) →\n      ∀ τ₁ τ₂ : Finset (Fin 2),\n        (∑ k : Fin 2, ‖v τ₁ k‖ ^ 2) = ∑ k : Fin 2, ‖v τ₂ k‖ ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d353d9524b5b7650306919dffa072157f349c742",
+  "reading": {
+    "en": {
+      "contribution": "This target isolates the two-dimensional case and states it as equality of position weights for every nonzero eigenvector in each fixed spin sector. The corresponding assertion about long-time average position probabilities follows from the spectral criterion.",
+      "credit": "Ce Wang proposed the dimensional conjecture and established the sector reduction and spectral criterion. His report that a search found no nonuniform fixed point in dimension two supplies the context for the question.",
+      "motivation": "Wang singles out dimension two when he conjectures that disorder-free localization occurs only in even dimensions starting at four. The spectral criterion turns the two-dimensional case into a question about position weights throughout every eigenspace of the coupled walk.",
+      "statement": "Let $I=\\{0,1\\}$ and let the vertices of the two-dimensional hypercube be the subsets of $I$. For any fixed spin configuration $s$ with $s_\\sigma\\in\\{-1,1\\}$ at each vertex $\\sigma$, use the Grover coin and the coupling $\\phi_\\sigma=\\pi|\\sigma|/2$. Write $v(\\sigma,j)\\in\\mathbb{C}$ for the amplitude at vertex $\\sigma$ in coin direction $j\\in I$. With $\\triangle$ denoting symmetric difference, the reduced evolution in the spin sector $s$ is given by\n\n\\[\n(W_s v)(\\tau,k)=e^{-i(\\pi|\\sigma|/2)s_\\sigma}\n\\left(\\frac{2}{2}\\sum_{j\\in I} v(\\sigma,j)-v(\\sigma,k)\\right),\n\\qquad \\sigma=\\tau\\triangle\\{k\\}.\n\\]\n\nAfter $t$ steps from a unit initial state $v_0$, the position probability at a vertex is the sum of the squared magnitudes of the coin amplitudes of $W_s^t v_0$ there. Is the long-time Cesàro average of these probabilities uniform on the vertices for every spin configuration $s$ and every unit initial state $v_0$?\n\nBy Wang’s spectral criterion, the equivalent question uses the position weight\n\n\\[p_v(\\tau)=\\sum_{k\\in I}|v(\\tau,k)|^2.\\]\n\nFor every $s$, every $\\lambda\\in\\mathbb{C}$ and every nonzero $v$ satisfying $W_s v=\\lambda v$, is this weight constant on the four vertices?",
+      "title": "Is disorder-free localization absent from Wang’s two-dimensional hypercube walk?"
+    },
+    "zh": {
+      "contribution": "冻结命题单独表述二维情形，要求每个固定自旋扇区中的每个非零特征向量在四个顶点的位置权重相等。论文的谱判据将这一命题与长期平均位置概率的均匀性联系起来。",
+      "credit": "Ce Wang 提出维数猜测，推导了固定自旋扇区的约化演化并证明谱判据。他报告在二维未找到位置分布非均匀的不动点，构成这一子问的原文背景。",
+      "motivation": "Wang 猜测无序自由局域化只在至少四维的偶数维出现，并明确提到二维。谱判据把二维情形转化为对每个自旋扇区内所有特征空间的位置权重检验。",
+      "statement": "令 $I=\\{0,1\\}$，以 $I$ 的各个子集作为二维超立方体的顶点。任取固定的自旋配置 $s$，其中每个顶点 $\\sigma$ 的自旋符号满足 $s_\\sigma\\in\\{-1,1\\}$。采用 Grover 币算子和耦合 $\\phi_\\sigma=\\pi|\\sigma|/2$。记 $v(\\sigma,j)\\in\\mathbb{C}$ 为顶点 $\\sigma$ 处币方向 $j\\in I$ 的振幅。令 $\\triangle$ 表示对称差，自旋扇区 $s$ 中的约化演化为\n\n\\[\n(W_s v)(\\tau,k)=e^{-i(\\pi|\\sigma|/2)s_\\sigma}\n\\left(\\frac{2}{2}\\sum_{j\\in I} v(\\sigma,j)-v(\\sigma,k)\\right),\n\\qquad \\sigma=\\tau\\triangle\\{k\\}.\n\\]\n\n从单位初态 $v_0$ 出发，演化 $t$ 步后，某顶点的位置概率是 $W_s^t v_0$ 在该顶点的各币振幅的模平方之和。对每种自旋配置 $s$ 和每个单位初态 $v_0$，这些概率的长期切萨罗平均是否在顶点上均匀分布？\n\nWang 的谱判据给出一个关于位置权重的等价问题。位置权重为\n\n\\[p_v(\\tau)=\\sum_{k\\in I}|v(\\tau,k)|^2.\\]\n\n对每种 $s$、每个 $\\lambda\\in\\mathbb{C}$ 和每个满足 $W_s v=\\lambda v$ 的非零 $v$，该权重是否在四个顶点上相等？",
+      "title": "Wang 的二维超立方体游走是否没有无序自由局域化？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-012306-68D8-NoDisorderFreeLocalizationOnTheTwoDimensionalHypercube",
+  "review_scope": {
+    "boundary_cases": "All four vertices are included, with cardinalities zero through two. Both spin signs and repeated eigenvalues are covered. The hypothesis excludes the zero vector, and the equality is required for all vertex pairs, including coincident pairs.",
+    "correspondence": {
+      "conclusion": "For any such eigenvector, the sum of the two squared complex moduli agrees at every pair of vertices. The time-averaged form asks for a uniform distribution for each fixed spin configuration and every unit initial state.",
+      "correspondence": "Proposition Three dot Four supplies the reduced unitary and the first paragraph on page twelve supplies the Grover coin and coupling. Definition Four dot One and Theorem Four dot Two give the equivalence between absence of localization and the universal spectral assertion encoded in Lean.",
+      "definitions": "The vertex carrier consists of all subsets of the two coordinate labels, with two complex coin components per vertex. The reduced Grover step multiplies the departure coin term by the spin phase at that vertex.",
+      "hypotheses": "The dimension is two and the coupling is pi times the departure vertex cardinality divided by two. A spin assignment has an independent sign at each vertex and remains fixed. The spectral hypothesis requires a nonzero vector satisfying all coordinates of the eigenvalue equation.",
+      "reviewer": "site-review-FEOflelm06xAxbI-cPoENJicM3xBSixI9DWwmLCB2Ic",
+      "scope": "The frozen proposition covers Wang’s independently identifiable dimension-two case. Wang’s numbered conjecture on page thirteen treats localization in the all-positive spin sector for even dimensions starting at four. The discussion of odd dimensions on page fifteen covers a separate case.",
+      "source_statement": "The last paragraph of Section Four, subsection One, on page fifteen of Wang’s first arXiv version includes dimension two in the conjectured absence of disorder-free localization."
+    },
+    "dependencies": "The spectral equivalence uses the time-average identity on page nine and the theorem on page ten. Lean freezes the coordinate eigenvector formulation directly and imports Mathlib for the finite sets, complex exponential and norm.",
+    "domains": "The vertex set has four elements, each a finite subset of two coordinate labels. Spin signs are encoded by real numbers constrained to negative one or positive one. Coin amplitudes and candidate eigenvalues are complex.",
+    "nonvacuity": "Each sign assignment defines a unitary on a nonzero finite-dimensional complex space, so it has a nonzero eigenspace. The shape of the vertex carrier allows comparisons between genuinely distinct positions.",
+    "preparer": "site-publication-d353d9524b5b7650306919dffa072157f349c742",
+    "reviewer": "site-review-FEOflelm06xAxbI-cPoENJicM3xBSixI9DWwmLCB2Ic",
+    "source_sha256": "25b4c08b60856b6d0dac615bf23065754f8e7a2aeab2c9cc357a9c5343164eb5",
+    "target_digest": "bb9501baa90ab8db3dc364ff74ce38495a2dd0ed5c4154840bd79b8c1714980e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ce Wang"
+    ],
+    "locator": "Page fifteen, the final paragraph of Section Four, subsection One, immediately before the conclusion, where Wang includes dimension two in the conjectured absence of disorder-free localization.",
+    "path": "README.md",
+    "prior_credit": "Ce Wang formulated the disorder-free localization criterion and reported the unsuccessful search for non-uniform fixed points in dimension two. The broader dimension conjecture includes the absence of localization in dimension two.",
+    "revision": "d353d9524b5b7650306919dffa072157f349c742",
+    "sha256": "25b4c08b60856b6d0dac615bf23065754f8e7a2aeab2c9cc357a9c5343164eb5"
+  },
+  "source_digest": "25b4c08b60856b6d0dac615bf23065754f8e7a2aeab2c9cc357a9c5343164eb5",
+  "sources": {
+    "README.md": {
+      "sha256": "25b4c08b60856b6d0dac615bf23065754f8e7a2aeab2c9cc357a9c5343164eb5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset\n\ndef wishpool_target_prop : Prop :=\n  ∀ s : Finset (Fin 2) → ℝ,\n    (∀ σ, s σ = -1 ∨ s σ = 1) →\n    ∀ (eigenvalue : ℂ) (v : Finset (Fin 2) → Fin 2 → ℂ),\n      v ≠ 0 →\n      let step : Finset (Fin 2) → Fin 2 → ℂ := fun τ k =>\n        let σ := symmDiff τ {k}\n        Complex.exp (-(Complex.ofReal (Real.pi * (σ.card : ℝ) / 2 * s σ)) * Complex.I) *\n          ((2 / (2 : ℂ)) * (∑ j : Fin 2, v σ j) - v σ k)\n      (∀ τ k, step τ k = eigenvalue * v τ k) →\n      ∀ τ₁ τ₂ : Finset (Fin 2),\n        (∑ k : Fin 2, ‖v τ₁ k‖ ^ 2) = ∑ k : Fin 2, ‖v τ₂ k‖ ^ 2\n",
+    "state": "preparing",
+    "target_digest": "bb9501baa90ab8db3dc364ff74ce38495a2dd0ed5c4154840bd79b8c1714980e"
+  },
+  "target_id": "proposition"
+}
