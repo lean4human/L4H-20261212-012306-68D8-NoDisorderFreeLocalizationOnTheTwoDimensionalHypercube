@@ -24,6 +24,30 @@
           "value": "二维情形考察在耦合 Grover 量子游走中，每个固定自旋扇区内每个单位初态的时间平均位置分布是否均匀。"
         }
       },
+      "review": {
+        "boundary_cases": "All four vertices are included, with cardinalities zero through two. Both spin signs and repeated eigenvalues are covered. The hypothesis excludes the zero vector, and the equality is required for all vertex pairs, including coincident pairs.",
+        "correspondence": {
+          "conclusion": "For any such eigenvector, the sum of the two squared complex moduli agrees at every pair of vertices. The time-averaged form asks for a uniform distribution for each fixed spin configuration and every unit initial state.",
+          "correspondence": "Proposition Three dot Four supplies the reduced unitary and the first paragraph on page twelve supplies the Grover coin and coupling. Definition Four dot One and Theorem Four dot Two give the equivalence between absence of localization and the universal spectral assertion encoded in Lean.",
+          "definitions": "The vertex carrier consists of all subsets of the two coordinate labels, with two complex coin components per vertex. The reduced Grover step multiplies the departure coin term by the spin phase at that vertex.",
+          "hypotheses": "The dimension is two and the coupling is pi times the departure vertex cardinality divided by two. A spin assignment has an independent sign at each vertex and remains fixed. The spectral hypothesis requires a nonzero vector satisfying all coordinates of the eigenvalue equation.",
+          "reviewer": "site-review-FEOflelm06xAxbI-cPoENJicM3xBSixI9DWwmLCB2Ic",
+          "scope": "The frozen proposition covers Wang’s independently identifiable dimension-two case. Wang’s numbered conjecture on page thirteen treats localization in the all-positive spin sector for even dimensions starting at four. The discussion of odd dimensions on page fifteen covers a separate case.",
+          "source_statement": "The last paragraph of Section Four, subsection One, on page fifteen of Wang’s first arXiv version includes dimension two in the conjectured absence of disorder-free localization."
+        },
+        "dependencies": "The spectral equivalence uses the time-average identity on page nine and the theorem on page ten. Lean freezes the coordinate eigenvector formulation directly and imports Mathlib for the finite sets, complex exponential and norm.",
+        "domains": "The vertex set has four elements, each a finite subset of two coordinate labels. Spin signs are encoded by real numbers constrained to negative one or positive one. Coin amplitudes and candidate eigenvalues are complex.",
+        "evidence": {
+          "audit_sha256": "bfa404571602e546d516743ddf5dc7851e5803b88693dac7e8bd7895e25612dc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8b748f75a928a8e83bd34b86d7b88eaefe9942d2513696fab1e97d15caf8e3db"
+        },
+        "nonvacuity": "Each sign assignment defines a unitary on a nonzero finite-dimensional complex space, so it has a nonzero eigenspace. The shape of the vertex carrier allows comparisons between genuinely distinct positions.",
+        "preparer": "site-publication-d353d9524b5b7650306919dffa072157f349c742",
+        "reviewer": "site-review-FEOflelm06xAxbI-cPoENJicM3xBSixI9DWwmLCB2Ic",
+        "source_sha256": "25b4c08b60856b6d0dac615bf23065754f8e7a2aeab2c9cc357a9c5343164eb5",
+        "target_digest": "bb9501baa90ab8db3dc364ff74ce38495a2dd0ed5c4154840bd79b8c1714980e"
+      },
       "source": {
         "authors": [
           "Ce Wang"
@@ -34,7 +58,7 @@
         "revision": "d353d9524b5b7650306919dffa072157f349c742",
         "sha256": "25b4c08b60856b6d0dac615bf23065754f8e7a2aeab2c9cc357a9c5343164eb5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bb9501baa90ab8db3dc364ff74ce38495a2dd0ed5c4154840bd79b8c1714980e"
     }
   }
